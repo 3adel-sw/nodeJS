@@ -18,6 +18,17 @@ app.get('/contact', (req, res) => {
 app.get('/services', (req, res) => {
   res.send('Services Page')
 })
+app.get('/login', (req, res) => {
+  res.send('Login Page')
+})
+app.get('/register', (req, res) => {
+  res.send('Register Page ')
+})
+app.get('/logout', (req, res) => {
+  res.send('Logout Page')
+})
+
+
 
 
 app.listen(port, () => {
