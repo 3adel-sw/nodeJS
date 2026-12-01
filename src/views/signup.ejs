@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up</title>
+</head>
+<body>
+  <main>
+    <h1>Sign up</h1>
+    <% if (error) { %><p role="alert"><%= error %></p><% } %>
+    <form method="post" action="/signup">
+      <label>Name <input name="name" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Password <input type="password" name="password" minlength="8" required></label>
+      <label>Confirm password <input type="password" name="passwordConfirm" minlength="8" required></label>
+      <button type="submit">Create account</button>
+    </form>
+    <a href="/login">Already have an account?</a>
+  </main>
+</body>
+</html>

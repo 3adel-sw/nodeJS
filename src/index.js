@@ -1,36 +1,23 @@
 const express = require('express');
-const app = express()
-const port = 3000
+const path = require('path');
+require('dotenv/config');
+const session = require('./session');
+const authRoutes = require('./routes/auth.routes');
+
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+app.use(express.urlencoded({ extended: false }));
+app.use(session);
 
 app.get('/', (req, res) => {
-  res.send('Hello World!')
+  res.send(req.session.user ? `Hello ${req.session.user.name}` : 'Hello World!');
 })
 
-
-app.get('/about', (req, res) => {
-  res.send('About Page')
-})
-
-app.get('/contact', (req, res) => {
-  res.send('Contact Page')
-})
-
-app.get('/services', (req, res) => {
-  res.send('Services Page')
-})
-app.get('/login', (req, res) => {
-  res.send('Login Page')
-})
-app.get('/register', (req, res) => {
-  res.send('Register Page ')
-})
-app.get('/logout', (req, res) => {
-  res.send('Logout Page')
-})
-
-
-
+app.use(authRoutes);
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
+  console.log(`Example app listening on port ${port}`);
 })
