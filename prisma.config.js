@@ -10,7 +10,7 @@ if (!databaseUrl) {
 module.exports = defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {path: "prisma/migrations"},
-  datasources: {
+  datasource: {
     url: databaseUrl,
   },
 });

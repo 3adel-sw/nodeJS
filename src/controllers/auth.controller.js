@@ -41,9 +41,13 @@ async function signup(req, res) {
     const passwordHash = await bcrypt.hash(password, 12);
     const id = await User.create(name, email, passwordHash);
 
-
     req.session.user = {id, name};
-    res.redirect('/');
+    req.session.save((error) => {
+        if (error) {
+            return res.status(500).render('signup', { error: 'Unable to start a session.' });
+        }
+        res.redirect('/');
+    });
 }
 
 async function login(req, res) {
@@ -70,7 +74,12 @@ async function login(req, res) {
         }
 
         req.session.user = { id: user.id, name: user.name };
-        res.redirect('/');
+        req.session.save((saveError) => {
+            if (saveError) {
+                return res.status(500).render('login', { error: 'Unable to start a session.' });
+            }
+            res.redirect('/');
+        });
     });
 }
 

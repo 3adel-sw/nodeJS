@@ -12,7 +12,44 @@ model User {
     email        String   @unique @db.VarChar(255)
     passwordHash String   @map("password_hash") @db.VarChar(255)
     createdAt    DateTime @default(now()) @map("created_at") @db.DateTime(3)
+    events       Event[]
 
     @@map("users")
+}
+
+model Session {
+    id        String   @id @db.VarChar(191)
+    sid       String   @unique @db.VarChar(191)
+    data      String   @db.MediumText
+    expiresAt DateTime @db.DateTime(3)
+
+    @@index([expiresAt])
+}
+
+model Event {
+    id            Int            @id @default(autoincrement())
+    title         String         @db.VarChar(150)
+    capacity      Int
+    attendeeCount Int            @default(0) @map("attendee_count")
+    publicId      String         @unique @map("public_id") @db.VarChar(32)
+    organizerId   Int            @map("organizer_id")
+    organizer     User           @relation(fields: [organizerId], references: [id], onDelete: Cascade)
+    createdAt     DateTime       @default(now()) @map("created_at") @db.DateTime(3)
+    attendees     EventAttendee[]
+
+    @@index([organizerId])
+    @@map("events")
+}
+
+model EventAttendee {
+    id        Int      @id @default(autoincrement())
+    name      String   @db.VarChar(100)
+    email     String   @db.VarChar(255)
+    eventId   Int      @map("event_id")
+    event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+    createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+    @@unique([eventId, email])
+    @@map("event_attendees")
 }
 

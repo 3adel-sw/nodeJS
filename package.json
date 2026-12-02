@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build:css": "tailwindcss -i ./src/styles.css -o ./public/styles.css --minify",
+    "predev": "npm run build:css",
     "dev": "nodemon  src/index.js"
   },
   "repository": {
@@ -35,6 +37,8 @@
   },
   "devDependencies": {
     "@prisma/prisma7": "^7.10.1",
-    "nodemon": "^3.1.14"
+    "@tailwindcss/cli": "^4.3.5",
+    "nodemon": "^3.1.14",
+    "tailwindcss": "^4.3.5"
   }
 }

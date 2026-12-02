@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Attendees · <%= event.title %> · Gather</title>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <main class="mx-auto max-w-6xl px-6 py-8 sm:px-10">
+    <header class="flex items-center justify-between">
+      <a href="/" class="text-lg font-bold tracking-tight text-white">Gather<span class="text-indigo-400">.</span></a>
+      <a href="/events/new" class="text-sm font-medium text-slate-300 transition hover:text-white">Create event</a>
+    </header>
+    <section class="mt-10 rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-xl shadow-black/20 sm:p-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-start">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-300">Organizer dashboard</p>
+          <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"><%= event.title %></h1>
+          <p class="mt-2 text-slate-400">Your registrations, all in one place.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-slate-900/80 px-5 py-4">
+          <p class="text-sm text-slate-400">Registered</p>
+          <p class="mt-1 text-2xl font-semibold"><%= event.attendeeCount %><span class="text-slate-500"> / <%= event.capacity %></span></p>
+        </div>
+      </div>
+      <div class="mt-8 rounded-2xl border border-indigo-400/20 bg-indigo-400/10 p-5">
+        <label class="block text-sm font-semibold text-indigo-100" for="public-link">Public registration link</label>
+        <a id="public-link" class="mt-2 block break-all text-sm text-indigo-300 underline decoration-indigo-400/40 underline-offset-4 transition hover:text-indigo-200" href="<%= publicUrl %>"><%= publicUrl %></a>
+        <p class="mt-2 text-xs text-indigo-100/60">Share this link with guests so they can register.</p>
+      </div>
+    </section>
+    <section class="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04]">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-5 sm:px-8">
+        <div>
+          <h2 class="text-xl font-semibold">Attendees</h2>
+          <p class="mt-1 text-sm text-slate-400">Names and email addresses of registered guests.</p>
+        </div>
+        <span class="rounded-full bg-slate-800 px-3 py-1 text-sm font-medium text-slate-300"><%= event.attendees.length %></span>
+      </div>
+      <% if (event.attendees.length) { %>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[32rem] text-left text-sm">
+            <thead class="bg-slate-900/60 text-xs uppercase tracking-wider text-slate-500">
+              <tr><th class="px-6 py-3 font-semibold sm:px-8">Name</th><th class="px-6 py-3 font-semibold sm:px-8">Email</th></tr>
+            </thead>
+            <tbody class="divide-y divide-white/5">
+              <% event.attendees.forEach((attendee) => { %>
+                <tr class="transition hover:bg-white/[0.03]">
+                  <td class="px-6 py-4 font-medium text-slate-200 sm:px-8"><%= attendee.name %></td>
+                  <td class="px-6 py-4 text-slate-400 sm:px-8"><%= attendee.email %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="px-6 py-12 text-center sm:px-8">
+          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-400/10 text-xl text-indigo-300">+</div>
+          <h3 class="mt-4 font-semibold">Your guest list is ready</h3>
+          <p class="mt-2 text-sm text-slate-400">Share the registration link above. New attendees will appear here.</p>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>
